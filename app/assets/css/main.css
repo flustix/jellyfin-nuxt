@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400..700;1,400..700&display=swap');
+
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+:root {
+    --ui-primary: var(--color-blue);
+    --ui-secondary: var(--color-lavender);
+    --ui-success: var(--color-green);
+    --ui-info: var(--color-teal);
+    --ui-warning: var(--color-yellow);
+    --ui-error: var(--color-red);
+
+    --ui-text-dimmed: var(--color-overlay2);
+    --ui-text-muted: var(--color-subtext0);
+    --ui-text-toned: var(--color-subtext1);
+    --ui-text: var(--color-text);
+    --ui-text-highlighted: var(--color-lavender);
+    --ui-text-inverted: var(--color-base);
+
+    --ui-bg: var(--color-base);
+    --ui-bg-muted: var(--color-surface0);
+    --ui-bg-elevated: var(--color-surface1);
+    --ui-bg-accented: var(--color-surface2);
+    --ui-bg-inverted: var(--color-text);
+
+    --ui-border: var(--color-surface0);
+    --ui-border-muted: var(--color-overlay0);
+    --ui-border-accented: var(--color-overlay2);
+    --ui-border-inverted: var(--color-text);
+}
+
+@theme {
+    --color-*: initial;
+    --color-primary: var(--color-blue);
+    --color-secondary: var(--color-lavender);
+    --color-error: var(--color-red);
+
+    --color-rosewater: #f2d5cf;
+    --color-flamingo: #eebebe;
+    --color-pink: #f4b8e4;
+    --color-mauve: #ca9ee6;
+    --color-red: #e78284;
+    --color-maroon: #ea999c;
+    --color-peach: #ef9f76;
+    --color-yellow: #e5c890;
+    --color-green: #a6d189;
+    --color-teal: #81c8be;
+    --color-sky: #99d1db;
+    --color-sapphire: #85c1dc;
+    --color-blue: #8caaee;
+    --color-lavender: #babbf1;
+    --color-text: #c6d0f5;
+    --color-subtext1: #b5bfe2;
+    --color-subtext0: #a5adce;
+    --color-overlay2: #949cbb;
+    --color-overlay1: #838ba7;
+    --color-overlay0: #737994;
+    --color-surface2: #626880;
+    --color-surface1: #51576d;
+    --color-surface0: #414559;
+    --color-base: #303446;
+    --color-mantle: #292c3c;
+    --color-crust: #232634;
+
+    --font-*: initial;
+    --font-sans: 'Afacad';
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+    @apply scroll-m-16 scroll-smooth;
+}
