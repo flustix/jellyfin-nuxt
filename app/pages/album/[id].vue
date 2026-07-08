@@ -75,7 +75,7 @@ defineShortcuts({
         <PageTitle :title="album.Name ?? 'unknown album'"> </PageTitle>
         <div class="flex w-full flex-col items-center gap-6 md:h-64 md:w-auto md:flex-row">
             <LoadingImage class="size-64 rounded-xl object-cover" :src="GetAsset(album, 'Primary', { fillWidth: '256' })" />
-            <div class="flex w-full flex-col md:w-auto">
+            <div class="flex w-full flex-col items-center md:w-auto md:items-start">
                 <ItemDetailsTitle class="mb-2" :item="album" />
 
                 <p class="line-clamp-1 text-center text-xl md:text-left" v-if="album.ArtistItems">
@@ -111,7 +111,7 @@ defineShortcuts({
         <LibraryList class="mt-6">
             <ItemRow :item="item" v-for="item in items?.Items" @click.prevent="PlaySpecific(item)" :navigate="false" />
         </LibraryList>
-        <LibraryCarousel class="mt-16 max-w-full" title="More like this" :prefix="`/Items/${album.Id}/Similar`" :query="{ limit: '9' }" />
+        <!-- <LibraryCarousel class="mt-16 max-w-full" title="More like this" :prefix="`/Items/${album.Id}/Similar`" :query="{ limit: '9' }" /> -->
     </div>
     <ItemNotFound v-else />
 </template>
