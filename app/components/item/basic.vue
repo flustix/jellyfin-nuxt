@@ -25,10 +25,10 @@ const tall = item.Type == JellyfinItemType.Series;
         </div>
 
         <div class="items-center p-2 pb-3">
-            <p class="line-clamp-1 text-center font-medium">{{ item.Name }}</p>
+            <p class="line-clamp-1 text-center font-medium break-all">{{ item.Name }}</p>
 
             <!-- music artist -->
-            <p class="text-subtext0 -mt-0.5 line-clamp-1 text-center text-sm" v-if="item.ArtistItems">
+            <p class="text-subtext0 -mt-0.5 line-clamp-1 text-center text-sm break-all" v-if="item.ArtistItems">
                 <template v-for="(a, idx) in item.ArtistItems">
                     <span v-if="idx != 0">, </span>
                     <NuxtLink :to="`/artist/${a.Id}`" class="hover:underline">{{ a.Name || 'unknown artist' }}</NuxtLink>
