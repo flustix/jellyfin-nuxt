@@ -66,7 +66,7 @@ defineShortcuts({
                             {{ item.ForcedSortName }}
                         </span>
                     </p>
-                    <p class="line-clamp-1 leading-tight">
+                    <p class="line-clamp-1 max-w-lg leading-tight">
                         <template v-for="(a, idx) in item.ArtistItems">
                             <span v-if="idx != 0">, </span>
                             <NuxtLink :to="`/artist/${a.Id}`" class="hover:underline">{{ a.Name || 'unknown artist' }}</NuxtLink>
