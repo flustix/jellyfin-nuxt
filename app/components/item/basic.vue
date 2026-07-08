@@ -7,7 +7,7 @@ const { item } = defineProps<{
 
 const link = GetItemLink(item);
 
-const tall = item.Type == JellyfinItemType.Series;
+const tall = item.Type == JellyfinItemType.Series || item.Type == JellyfinItemType.Movie;
 </script>
 
 <template>
