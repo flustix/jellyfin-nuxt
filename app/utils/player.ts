@@ -11,7 +11,11 @@ export default class Player {
     static queue: Ref<string[]> = ref([]);
     static index: Ref<number> = ref(-1);
 
-    static queueItems = computedAsync<JellyfinItem[]>(async () => api.FindItems(this.queue.value));
+    static queueItems = computedAsync<JellyfinItem[]>(async () =>
+        api.FindItems(this.queue.value, {
+            Fields: ['MediaSources']
+        })
+    );
 
     static currentItem = computed(() => {
         if (this.index.value < 0 || this.index.value > this.queueItems.value!.length - 1) return undefined;
@@ -20,10 +24,10 @@ export default class Player {
 
     static async SetQueueFromItem(item: JellyfinItem) {
         if (
-            item.Type == JellyfinItemType.Audio /* ||
+            item.Type == JellyfinItemType.Audio ||
             item.Type == JellyfinItemType.Video ||
             item.Type == JellyfinItemType.Episode ||
-            item.Type == JellyfinItemType.MusicVideo */
+            item.Type == JellyfinItemType.MusicVideo
         ) {
             this.SetQueue([item.Id]);
             return;
@@ -33,7 +37,7 @@ export default class Player {
         const { data: results } = await api.SearchItems({
             parentId: item.Id,
             recursive: 'true',
-            mediaTypes: [/* 'Video', */ 'Audio'],
+            mediaTypes: ['Video', 'Audio'],
             SortBy: ['ParentIndexNumber', 'IndexNumber', 'SortName']
         });
 

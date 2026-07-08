@@ -24,7 +24,30 @@ export type JellyfinItem = {
     Video3DFormat?: string;
     PremiereDate?: string;
     // ExternalUrls
-    // MediaSources
+    MediaSources?: {
+        Protocol: 'File' | 'Http' | 'Rtmp' | 'Rtps' | 'Udp' | 'Rtp' | 'Ftp';
+        Id?: string;
+        Path?: string;
+        EncoderPath?: string;
+        EncoderProtocol?: 'File' | 'Http' | 'Rtmp' | 'Rtps' | 'Udp' | 'Rtp' | 'Ftp';
+        Type: 'Default' | 'Grouping' | 'Placeholder';
+        Container?: string;
+        Size?: number;
+        Name?: string;
+        IsRemote: boolean;
+        ETag?: string;
+        RunTimeTicks?: number;
+        ReadAtNativeFramerate: boolean;
+        IgnoreDts: boolean;
+        IgnoreIndex: boolean;
+        GenPtsInput: boolean;
+        SupportsTranscoding: boolean;
+        SupportsDirectStream: boolean;
+        SupportsDirectPlay: boolean;
+        IsInfiniteStream: boolean;
+        UseMostCompatibleTranscodingProfile: boolean;
+        RequiresOpening: boolean;
+    }[];
     CriticRating?: number;
     ProductionLocations?: string[];
     Path?: string;
