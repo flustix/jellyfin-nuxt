@@ -27,27 +27,6 @@ if (libraries?.Items.length) {
     );
 }
 
-const user: NavigationMenuItem[] = [
-    {
-        label: 'Settings',
-        icon: 'ph:gear-six-bold',
-        to: '/settings'
-    },
-    {
-        label: 'Quick Connect',
-        icon: 'ph:device-mobile-bold'
-    },
-    {
-        label: 'Dashboard',
-        icon: 'ph:grid-four-bold',
-        to: '/dashboard'
-    },
-    {
-        label: 'Sign Out',
-        icon: 'ph:door-open-bold'
-    }
-];
-
 const background = useState<{ component: any; props: any } | undefined>('global-background', () => undefined);
 const bgComponent = shallowRef<{ component: any; props: any } | undefined>(undefined);
 
@@ -63,14 +42,8 @@ watch(background, (v) => (bgComponent.value = v), { immediate: true });
         </Transition>
 
         <USidebar collapsible="icon" variant="inset" v-model:open="open">
-            <template #header="{ open }">
-                <div class="flex flex-row items-center gap-3">
-                    <UIcon name="simple-icons:jellyfin" class="size-8" />
-                    <div class="flex flex-col gap-1 transition-opacity" :class="{ 'opacity-0': !open }">
-                        <p class="text-xl leading-none font-bold transition-opacity">{{ state.CurrentServer.value?.ServerName }}</p>
-                        <p class="text-subtext0 text-sm leading-none font-medium">{{ state.CurrentServer.value?.Version }}</p>
-                    </div>
-                </div>
+            <template #header>
+                <SidebarLogo :open />
             </template>
 
             <template #default="{ state }">
@@ -79,19 +52,7 @@ watch(background, (v) => (bgComponent.value = v), { immediate: true });
 
             <template #footer>
                 <div class="ease-out-expo w-full transition-all duration-600" :class="{ 'mb-14': player.currentItem.value }">
-                    <UDropdownMenu :items="user" :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width) min-w-48' }">
-                        <UButton
-                            v-if="state.CurrentServer.value"
-                            :avatar="{
-                                src: GetAssetById(state.CurrentUser.value?.Id ?? '', 'Primary', 'Users'),
-                                loading: 'lazy'
-                            }"
-                            class="w-full p-1.5"
-                            :label="state.CurrentUser.value?.Name"
-                            color="neutral"
-                            variant="ghost"
-                        />
-                    </UDropdownMenu>
+                    <SidebarUser />
                 </div>
             </template>
         </USidebar>
