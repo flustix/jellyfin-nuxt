@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { UDashboardToolbar } from '#components';
+async function ScanLibrary() {
+    const { error } = await api.PerformPost('/Library/Refresh', {});
+}
 </script>
 
 <template>
     <div>
         <PageTitle title="Dashboard" />
-        <p>ball</p>
+        <UButton label="Scan all Libraries" icon="ph:arrows-clockwise-bold" @click="ScanLibrary" />
     </div>
 </template>
